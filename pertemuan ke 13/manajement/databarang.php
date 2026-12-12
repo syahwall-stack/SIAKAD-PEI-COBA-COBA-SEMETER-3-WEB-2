@@ -22,17 +22,17 @@ function linkpaginasi(int $nomorHalaman, string $keyword, string $kategori): str
     ];
     return 'databarang.php?' . http_build_query($parameter);
 }
+
 $kondisi = [];
 $params = [];
-
 if($keyword !== ''){
 $kondisi[] = "Nama_Barang LIKE :keyword";
-$params[':Keyword'] = "%" . $keyword . "%";
+$params[':keyword'] = "%" . $keyword . "%";
 }
 
 
 if($kategori !== ''){
-$kondisi[] = "Kategori LIKE :keyword";
+$kondisi[] = "Kategori = :kategori";
 $params[':kategori'] = $kategori;
 }
 
@@ -40,7 +40,7 @@ $params[':kategori'] = $kategori;
 $whereClause = "";
 
 if($kondisi !== []){
-$whereClause = "WHERE" . implode("AND" , $kondisi);
+$whereClause = " WHERE " . implode (" AND " , $kondisi);
 }
 
 $DaftarBarang = [];
@@ -90,14 +90,11 @@ try{
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                     <div class="navbar-nav">
-                        <a class="nav-link active" href="/pertemuan ke 11/dashboard.php">Dashboard</a>
-                    </div>
-                        <a class="navbar-brand border rounded-5 bg-primary text-white px-3" aria-current="page" href="/pertemuan ke 11/mahasiswa/data_mahasiswa.php">Data Mahasiswa</a>
-                    <div class="navbar-nav">
-                        <a class="nav-link active" href="/pertemuan ke 11/dosen/data_dosen.php">Data Dosen</a>
-                        <a class="nav-link" href="/pertemuan ke 11/matakuliah/data_matakuliah.php">Data Mata Kuliah</a>
-                        <a class="nav-link active" href="/pertemuan ke 13/manajement/databarang.php">Data Dosen</a>
-                        <a class="nav-link" href="/pertemuan ke 11/matakuliah/data_matakuliah.php">Data Barang</a>
+                        <a class="nav-link" href="/SIAKAD/pertemuan ke 11/dashboard.php">Dashboard</a>
+                        <a class="nav-link" aria-current="page" href="/SIAKAD/pertemuan ke 11/mahasiswa/data_mahasiswa.php">Data Mahasiswa</a>
+                        <a class="nav-link" href="/SIAKAD/pertemuan ke 11/dosen/data_dosen.php">Data Dosen</a>
+                        <a class="nav-link active" href="/SIAKAD/pertemuan ke 11/matakuliah/data_matakuliah.php">Data Mata Kuliah</a>
+                        <a class="navbar-brand border rounded-5 bg-primary text-white px-3" href="databarang.php">Data Barang</a>
                     </div>
                 </div>
                 <h3>Dashboard PEI</h3>
@@ -122,12 +119,12 @@ try{
                                     <option value="Komunikasi" <?=  $kategori === 'Komunikasi' ? 'selected' : '' ?>>Komunikasi</option>
                                     <option value="Perlengkapan Acara" <?=  $kategori === 'Perlengkapan Acara' ? 'selected' : '' ?>>Perlengkapan Acara</option>
                                     <option value="Perlengkapan Jamuan" <?=  $kategori === 'Perlengkapan Jamuan' ? 'selected' : ''  ?>>Perlengkapan Jamuan</option>
-                                    <option value="Perlengkpana Rapat" <?=  $kategori === 'Perlengkapan Rapat' ? 'selected' : '' ?>>Perlengkapan Rapat</option>
+                                    <option value="Perlengkapan Rapat" <?=  $kategori === 'Perlengkapan Rapat' ? 'selected' : '' ?>>Perlengkapan Rapat</option>
                                 </select>
                                 <input type="text" class="form-control" placeholder="Cari Barang" id="Keyword" name="Keyword" value="<?= htmlspecialchars($keyword) ?>" aria-label="Cari Barang">
                                 <button class="btn btn-light" type="submit">Cari</button>
+                            </div>
                         </form>
-                        </div>
                     </div>
                 </div>
             </div>
